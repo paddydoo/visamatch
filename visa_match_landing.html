@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0D1F3C" />
+<title>Visa Match — Global Dating</title>
+<meta name="description" content="Real Nigerian men. Serious international women. Curated matches that cross borders." />
+
+<!-- Open Graph / Social -->
+<meta property="og:title" content="Visa Match — Global Dating" />
+<meta property="og:description" content="Real Nigerian men. Serious international women. Curated matches that cross borders." />
+<meta property="og:type" content="website" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --midnight: #0D1F3C;
+    --ocean:    #1E3A5F;
+    --deep:     #081325;
+    --peach:    #FED7AA;
+    --peach-soft: #FFE9C7;
+    --flame:    #F97316;
+    --ember:    #C2410C;
+    --rust:     #7C2D12;
+    --muted:    #4A6FA5;
+    --hairline: rgba(254, 215, 170, 0.12);
+    --hairline-strong: rgba(254, 215, 170, 0.22);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--midnight);
+    color: var(--peach);
+    font-family: 'Manrope', system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Subtle ambient gradient — replaces Memphis pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -20%;
+    right: -20%;
+    width: 70vw;
+    height: 70vw;
+    background: radial-gradient(circle at center, rgba(249, 115, 22, 0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -30%;
+    left: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle at center, rgba(254, 215, 170, 0.04) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* === LAYOUT === */
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* === NAV === */
+  nav {
+    padding: 24px 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark svg { width: 36px; height: 36px; }
+  .logo-text {
+    font-family: 'Lobster', cursive;
+    font-size: 22px;
+    line-height: 1;
+  }
+  .logo-text .visa { color: var(--peach); }
+  .logo-text .match { color: var(--flame); }
+  .nav-tag {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* === HERO === */
+  .hero {
+    padding: 64px 0 72px;
+    text-align: center;
+    position: relative;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--flame);
+    background: rgba(249, 115, 22, 0.08);
+    border: 1px solid rgba(249, 115, 22, 0.25);
+    padding: 8px 16px;
+    border-radius: 999px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s 0.1s both;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--flame);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--flame);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(40px, 8vw, 64px);
+    line-height: 1.05;
+    color: var(--peach);
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+    animation: fadeUp 0.8s 0.2s both;
+  }
+  .hero h1 .accent {
+    font-family: 'Lobster', cursive;
+    color: var(--flame);
+    font-weight: normal;
+    font-style: normal;
+    display: block;
+    font-size: 1.05em;
+    line-height: 1;
+    margin-top: 6px;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+    animation: fadeUp 0.8s 0.35s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === CTA BUTTON === */
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--flame);
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 18px 32px;
+    border-radius: 14px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(249, 115, 22, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: fadeUp 0.8s 0.5s both;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(249, 115, 22, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .cta-primary:active { transform: translateY(0); }
+  .cta-primary svg { width: 20px; height: 20px; }
+  .cta-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.6s ease;
+  }
+  .cta-primary:hover::before { left: 100%; }
+
+  .cta-meta {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 16px;
+    animation: fadeUp 0.8s 0.6s both;
+  }
+
+  /* === HOW IT WORKS === */
+  .how {
+    padding: 80px 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    background:
+      linear-gradient(180deg, transparent, rgba(8, 19, 37, 0.4) 50%, transparent);
+  }
+
+  .section-label {
+    display: block;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 5vw, 40px);
+    line-height: 1.15;
+    color: var(--peach);
+    text-align: center;
+    margin-bottom: 56px;
+    letter-spacing: -0.01em;
+  }
+  .section-title em {
+    font-family: 'Lobster', cursive;
+    color: var(--flame);
+    font-style: normal;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 24px;
+    background: rgba(30, 58, 95, 0.4);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+  .step:hover {
+    border-color: var(--hairline-strong);
+    transform: translateX(4px);
+  }
+  .step-num {
+    font-family: 'Lobster', cursive;
+    font-size: 42px;
+    color: var(--flame);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 56px;
+    text-align: center;
+  }
+  .step-body h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--peach);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .step-body p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* === WHY === */
+  .why {
+    padding: 80px 0;
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .why-card {
+    padding: 28px 20px;
+    background: linear-gradient(155deg, rgba(254, 215, 170, 0.04) 0%, rgba(249, 115, 22, 0.02) 100%);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    text-align: center;
+  }
+  .why-card .icon {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 14px;
+    color: var(--flame);
+  }
+  .why-card h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--peach);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .why-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* === FINAL CTA === */
+  .final {
+    padding: 96px 24px 80px;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at center top, rgba(249, 115, 22, 0.1) 0%, transparent 60%),
+      linear-gradient(180deg, transparent, var(--deep));
+    border-top: 1px solid var(--hairline);
+    margin-top: 40px;
+  }
+  .final-tag {
+    font-family: 'Lobster', cursive;
+    font-size: clamp(34px, 6vw, 46px);
+    color: var(--peach);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .final-tag em {
+    color: var(--flame);
+    font-style: normal;
+  }
+  .final-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 420px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+
+  /* === FOOTER === */
+  footer {
+    padding: 32px 24px 48px;
+    text-align: center;
+    border-top: 1px solid var(--hairline);
+  }
+  .footer-mark {
+    font-family: 'Lobster', cursive;
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  .footer-mark .visa { color: var(--peach); }
+  .footer-mark .match { color: var(--flame); }
+  .footer-tag {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .footer-meta {
+    margin-top: 24px;
+    font-size: 12px;
+    color: rgba(74, 111, 165, 0.6);
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 540px) {
+    .why-grid { grid-template-columns: 1fr; }
+    .step { padding: 20px; gap: 14px; }
+    .step-num { font-size: 36px; width: 44px; }
+    .step-body h3 { font-size: 18px; }
+    nav { padding: 20px 0 4px; }
+    .hero { padding: 48px 0 56px; }
+    .how, .why { padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <div class="logo-mark">
+      <svg viewBox="0 0 210 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <mask id="globeMask">
+            <rect width="210" height="210" fill="white"/>
+            <rect x="18" y="103" width="120" height="84" rx="8" fill="black"/>
+          </mask>
+        </defs>
+        <g mask="url(#globeMask)">
+          <circle cx="118" cy="88" r="70" stroke="#FED7AA" stroke-width="5" fill="none"/>
+          <line x1="48" y1="88" x2="188" y2="88" stroke="#FED7AA" stroke-width="3"/>
+          <path d="M 58 52 Q 118 45 178 52" stroke="#FED7AA" stroke-width="3" fill="none"/>
+          <path d="M 58 124 Q 118 131 178 124" stroke="#FED7AA" stroke-width="3" fill="none"/>
+          <path d="M 118 18 Q 188 88 118 158" stroke="#FED7AA" stroke-width="3" fill="none"/>
+          <path d="M 118 18 Q 48 88 118 158" stroke="#FED7AA" stroke-width="3" fill="none"/>
+        </g>
+        <rect x="18" y="103" width="120" height="84" rx="8" stroke="#F97316" stroke-width="5" fill="none"/>
+        <line x1="78" y1="103" x2="78" y2="187" stroke="#F97316" stroke-width="3"/>
+        <line x1="28" y1="124" x2="66" y2="124" stroke="#F97316" stroke-width="2.5"/>
+        <line x1="28" y1="135" x2="66" y2="135" stroke="#F97316" stroke-width="2.5"/>
+        <line x1="28" y1="146" x2="58" y2="146" stroke="#F97316" stroke-width="2.5"/>
+        <line x1="28" y1="157" x2="66" y2="157" stroke="#F97316" stroke-width="2.5"/>
+        <rect x="84" y="108" width="28" height="34" rx="3" stroke="#F97316" stroke-width="2.5" fill="none"/>
+        <line x1="84" y1="150" x2="122" y2="150" stroke="#F97316" stroke-width="2.5"/>
+        <line x1="84" y1="160" x2="116" y2="160" stroke="#F97316" stroke-width="2.5"/>
+      </svg>
+      <span class="logo-text"><span class="visa">Visa</span> <span class="match">Match</span></span>
+    </div>
+    <span class="nav-tag">Global Dating</span>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-eyebrow">Now accepting profiles</div>
+    <h1>
+      Cross borders.
+      <span class="accent">Find your person.</span>
+    </h1>
+    <p class="hero-sub">
+      Curated matches between serious Nigerian men and international women looking for something real. No catfish. No time-wasters. Just connection.
+    </p>
+    <a href="https://t.me/visamatchbot" class="cta-primary" id="hero-cta">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.13-3.05-1.99 1.93c-.23.23-.42.42-.84.42z"/>
+      </svg>
+      Start your profile on Telegram
+    </a>
+    <span class="cta-meta">Takes 3 minutes · $3 covers your first month</span>
+  </section>
+</div>
+
+<section class="how">
+  <div class="wrap">
+    <span class="section-label">How it works</span>
+    <h2 class="section-title">Four steps to your <em>Match</em></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Build your profile</h3>
+          <p>A few questions, a few photos, a few minutes. Tell us who you are and what you're looking for.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Pay $3 USDT</h3>
+          <p>Covers your first month. Filters out fake profiles. Confirms you're serious about something real.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Get approved</h3>
+          <p>We review every profile by hand. Once you're in, you join our private members channel.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>Meet your matches</h3>
+          <p>1–3 curated profiles delivered daily. When someone catches your eye, we make the introduction.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <span class="section-label">Why Visa Match</span>
+    <h2 class="section-title">Built for <em>serious</em> connections</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h4>Real profiles only</h4>
+        <p>Every member reviewed and approved. No bots, no fakes, no time-wasters.</p>
+      </div>
+      <div class="why-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 21l-9-9 9-9 9 9-9 9z M12 3v18 M3 12h18" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h4>Hand-curated</h4>
+        <p>No algorithm. Every match is chosen by people who understand both worlds.</p>
+      </div>
+      <div class="why-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h4>Premium feel, fair price</h4>
+        <p>$3/month. Designed to be accessible without feeling cheap.</p>
+      </div>
+      <div class="why-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h4>Active community</h4>
+        <p>Daily content, success stories, and tips inside our private channel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <p class="final-tag">Your match is <em>closer than you think.</em></p>
+    <p class="final-sub">Tap below to join the private channel and start matching.</p>
+    <a href="https://t.me/visamatchbot" class="cta-primary" id="final-cta">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.13-3.05-1.99 1.93c-.23.23-.42.42-.84.42z"/>
+      </svg>
+      Start matching on Telegram
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-mark"><span class="visa">Visa</span> <span class="match">Match</span></div>
+  <div class="footer-tag">Global Dating</div>
+  <div class="footer-meta">© 2026 Visa Match. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
